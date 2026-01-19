@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pribadi Fathur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --shadow-light: rgba(255, 255, 255, 0.05);
+            --shadow-dark: rgba(0, 0, 0, 0.2);
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff00ff;
+            --neon-gold: #ffd700;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.03) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        /* Login Modal */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-form {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 
+                0 10px 30px var(--shadow-dark),
+                inset 0 1px 0 var(--shadow-light);
+            border: 1px solid var(--border-glass);
+            position: relative;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 2px rgba(0, 243, 255, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            display: none;
+        }
+
+        /* Welcome Animation */
+        .welcome-container {
+            position: relative;
+            height: 120px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-text {
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+            animation: typing 5s steps(40) 1s 1 normal both, blink 0.75s step-end infinite;
+            overflow: hidden;
+            border-right: 3px solid var(--neon-cyan);
+            text-align: center;
+            width: 0;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 15px 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            transform: translateY(-3px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, rgba(0, 243, 255, 0.2), rgba(255, 0, 255, 0.2));
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            min-height: 500px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border-glass);
+            box-shadow: 
+                8px 8px 16px var(--shadow-dark),
+                -8px -8px 16px var(--shadow-light);
+            backdrop-filter: blur(10px);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            font-size: 32px;
+            color: var(--neon-cyan);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border-glass);
+            margin-top: 30px;
+        }
+
+        .footer-accent {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav-menu {
+                justify-content: center;
+            }
+            
+            .nav-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            .welcome-text {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-form">
+            <h2 class="login-title">Dashboard Pribadi Fathur</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--text-secondary);">Masuk ke dashboard pribadi Anda</p>
+            
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input type="text" id="username" class="form-input" placeholder="Masukkan username">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" id="password" class="form-input" placeholder="Masukkan password">
+            </div>
+            
+            <button class="login-btn" id="loginButton">
+                <i class="fas fa-sign-in-alt"></i> Masuk ke Dashboard
+            </button>
+            
+            <p style="text-align: center; margin-top: 20px; color: var(--text-secondary); font-size: 14px;">
+                Username: fathurganteng | Password: fathur123
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <div class="logo-text">FathurDashboard</div>
+            </div>
+            
+            <div class="user-section">
+                <div class="user-avatar" id="userAvatar" title="Klik untuk logout">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content" id="dashboardContent">
+            <!-- Welcome Animation -->
+            <div class="welcome-container">
+                <div class="welcome-text" id="welcomeText"></div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <div class="nav-menu">
+                <button class="nav-btn active" data-section="fileManager">
+                    <i class="fas fa-folder"></i> File Manager
+                </button>
+                <button class="nav-btn" data-section="documents">
+                    <i class="fas fa-file-alt"></i> Dokumen
+                </button>
+                <button class="nav-btn" data-section="links">
+                    <i class="fas fa-link"></i> Tautan Cepat
+                </button>
+                <button class="nav-btn" data-section="wordEditor">
+                    <i class="fas fa-file-word"></i> Word Editor
+                </button>
+                <button class="nav-btn" data-section="excelEditor">
+                    <i class="fas fa-file-excel"></i> Excel Editor
+                </button>
+                <button class="nav-btn" data-section="aiSearch">
+                    <i class="fas fa-robot"></i> Pencarian AI
+                </button>
+            </div>
+            
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- File Manager Section -->
+                <div class="content-section active" id="fileManager">
+                    <h3 class="section-title">
+                        <i class="fas fa-folder section-icon"></i> File Manager
+                    </h3>
+                    <div id="fileManagerContent"></div>
+                </div>
+                
+                <!-- Documents Section -->
+                <div class="content-section" id="documents">
+                    <h3 class="section-title">
+                        <i class="fas fa-file-alt section-icon"></i> Dokumen
+                    </h3>
+                    <div id="documentsContent"></div>
+                </div>
+                
+                <!-- Links Section -->
+                <div class="content-section" id="links">
+                    <h3 class="section-title">
+                        <i class="fas fa-link section-icon"></i> Tautan Cepat
+                    </h3>
+                    <div id="linksContent"></div>
+                </div>
+                
+                <!-- Word Editor Section -->
+                <div class="content-section" id="wordEditor">
+                    <h3 class="section-title">
+                        <i class="fas fa-file-word section-icon"></i> Word Editor
+                    </h3>
+                    <div id="wordEditorContent"></div>
+                </div>
+                
+                <!-- Excel Editor Section -->
+                <div class="content-section" id="excelEditor">
+                    <h3 class="section-title">
+                        <i class="fas fa-file-excel section-icon"></i> Excel Editor
+                    </h3>
+                    <div id="excelEditorContent"></div>
+                </div>
+                
+                <!-- AI Search Section -->
+                <div class="content-section" id="aiSearch">
+                    <h3 class="section-title">
+                        <i class="fas fa-robot section-icon"></i> Pencarian AI
+                    </h3>
+                    <div id="aiSearchContent"></div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Dashboard Pribadi Fathur &copy; 2023 | <span class="footer-accent">Tetap Komitmen dan Baik Hati</span></p>
+                <p style="margin-top: 10px;">Dilindungi dengan sistem autentikasi pengguna</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simpan data di localStorage
+        const STORAGE_KEY = 'fathur_dashboard_data';
+        
+        // Data default jika belum ada
+        const defaultData = {
+            files: [
+                { id: 1, name: "Laporan Keuangan 2023", type: "pdf", size: "2.4 MB", date: "2023-10-15", icon: "fas fa-file-pdf" },
+                { id: 2, name: "Foto Liburan", type: "jpg", size: "4.7 MB", date: "2023-09-22", icon: "fas fa-file-image" },
+                { id: 3, name: "Presentasi Client", type: "ppt", size: "8.1 MB", date: "2023-11-05", icon: "fas fa-file-powerpoint" },
+                { id: 4, name: "Database Backup", type: "zip", size: "12.3 MB", date: "2023-10-30", icon: "fas fa-file-archive" }
+            ],
+            documents: [
+                { id: 1, name: "Proyek Alpha", type: "doc", size: "1.2 MB", date: "2023-11-10", content: "Ini adalah dokumen Proyek Alpha. Edit untuk mengubah konten." },
+                { id: 2, name: "CV Terbaru", type: "pdf", size: "0.8 MB", date: "2023-11-08", content: "Curriculum Vitae terbaru. Siap untuk dikirim ke perusahaan." },
+                { id: 3, name: "Notulensi Rapat", type: "txt", size: "0.3 MB", date: "2023-11-12", content: "Notulensi rapat tim tanggal 12 November 2023." },
+                { id: 4, name: "Artikel Riset", type: "doc", size: "3.5 MB", date: "2023-11-05", content: "Artikel penelitian tentang teknologi terkini." }
+            ],
+            links: [
+                { id: 1, name: "Google Drive", url: "https://drive.google.com", icon: "fas fa-cloud", category: "Penyimpanan" },
+                { id: 2, name: "GitHub Repository", url: "https://github.com", icon: "fab fa-github", category: "Development" },
+                { id: 3, name: "Figma Design", url: "https://figma.com", icon: "fab fa-figma", category: "Design" },
+                { id: 4, name: "Notion Workspace", url: "https://notion.so", icon: "fas fa-sticky-note", category: "Produktivitas" }
+            ],
+            wordDocuments: [
+                { id: 1, name: "Dokumen Baru", content: "<h1>Dokumen Baru</h1><p>Mulai mengetik di sini...</p>", lastModified: new Date().toISOString() }
+            ],
+            excelSheets: [
+                { 
+                    id: 1, 
+                    name: "Laporan Keuangan", 
+                    data: [
+                        ["Produk", "Januari", "Februari", "Maret", "Total"],
+                        ["Produk A", "5000000", "6000000", "7000000", "=SUM(B2:D2)"],
+                        ["Produk B", "3000000", "4000000", "5000000", "=SUM(B3:D3)"],
+                        ["Produk C", "2000000", "3000000", "4000000", "=SUM(B4:D4)"],
+                        ["Total", "=SUM(B2:B4)", "=SUM(C2:C4)", "=SUM(D2:D4)", "=SUM(E2:E4)"]
+                    ],
+                    lastModified: new Date().toISOString()
+                }
+            ]
+        };
+
+        // Fungsi untuk mendapatkan data dari localStorage
+        function getData() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : defaultData;
+        }
+
+        // Fungsi untuk menyimpan data ke localStorage
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // DOM Elements
+        const loginModal = document.getElementById('loginModal');
+        const dashboardContent = document.getElementById('dashboardContent');
+        const loginButton = document.getElementById('loginButton');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const userAvatar = document.getElementById('userAvatar');
+        const welcomeText = document.getElementById('welcomeText');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        // Fungsi untuk menampilkan konten berdasarkan section
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Tampilkan section yang dipilih
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update tombol navigasi aktif
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.section === sectionId) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Load konten berdasarkan section
+            loadSectionContent(sectionId);
+        }
+
+        // Fungsi untuk memuat konten berdasarkan section
+        function loadSectionContent(sectionId) {
+            const data = getData();
+            
+            switch(sectionId) {
+                case 'fileManager':
+                    renderFileManager(data.files);
+                    break;
+                case 'documents':
+                    renderDocuments(data.documents);
+                    break;
+                case 'links':
+                    renderLinks(data.links);
+                    break;
+                case 'wordEditor':
+                    renderWordEditor(data.wordDocuments);
+                    break;
+                case 'excelEditor':
+                    renderExcelEditor(data.excelSheets);
+                    break;
+                case 'aiSearch':
+                    renderAISearch();
+                    break;
+            }
+        }
+
+        // Fungsi untuk merender File Manager
+        function renderFileManager(files) {
+            const container = document.getElementById('fileManagerContent');
+            
+            // Toolbar
+            const toolbar = document.createElement('div');
+            toolbar.style.cssText = `
+                display: flex;
+                gap: 10px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            `;
+            
+            const uploadBtn = createButton('fas fa-upload', 'Unggah File', 'primary');
+            const createFolderBtn = createButton('fas fa-folder-plus', 'Buat Folder', 'secondary');
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = 'Cari file...';
+            searchInput.style.cssText = `
+                flex: 1;
+                min-width: 200px;
+                padding: 10px 15px;
+                background: rgba(15, 23, 42, 0.7);
+                border: 1px solid var(--border-glass);
+                border-radius: 10px;
+                color: var(--text-primary);
+            `;
+            
+            toolbar.appendChild(uploadBtn);
+            toolbar.appendChild(createFolderBtn);
+            toolbar.appendChild(searchInput);
+            
+            // File list container
+            const fileList = document.createElement('div');
+            fileList.id = 'fileList';
+            fileList.style.cssText = `
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+                margin-top: 20px;
+            `;
+            
+            // Render files
+            files.forEach(file => {
+                const fileCard = createFileCard(file);
+                fileList.appendChild(fileCard);
+            });
+            
+            // Empty state
+            if (files.length === 0) {
+                fileList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                        <i class="fas fa-folder-open" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>Tidak ada file. Unggah file pertama Anda!</p>
+                    </div>
+                `;
+            }
+            
+            // Clear container and append new content
+            container.innerHTML = '';
+            container.appendChild(toolbar);
+            container.appendChild(fileList);
+            
+            // Add event listeners
+            uploadBtn.addEventListener('click', () => uploadFile());
+            createFolderBtn.addEventListener('click', () => createFolder());
+            searchInput.addEventListener('input', (e) => searchFiles(e.target.value, files, fileList));
+        }
+
+        // Fungsi untuk membuat file card
+        function createFileCard(file) {
+            const card = document.createElement('div');
+            card.className = 'file-card';
+            card.style.cssText = `
+                background: rgba(30, 41, 59, 0.5);
+                border: 1px solid var(--border-glass);
+                border-radius: 15px;
+                padding: 20px;
+                transition: all 0.3s;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
+            `;
+            
+            card.innerHTML = `
+                <div style="display: flex; align-items: flex-start; gap: 15px;">
+                    <i class="${file.icon}" style="font-size: 36px; color: var(--neon-cyan);"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; margin-bottom: 5px;">${file.name}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">
+                            ${file.size} • ${file.type.toUpperCase()}
+                        </div>
+                        <div style="font-size: 11px; color: var(--text-secondary);">
+                            ${file.date}
+                        </div>
+                    </div>
+                </div>
+                <div style="position: absolute; top: 10px; right: 10px; display: flex; gap: 5px;">
+                    <button class="action-btn" title="Download" style="background: rgba(16, 185, 129, 0.2);">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="action-btn" title="Hapus" style="background: rgba(239, 68, 68, 0.2);">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            
+            // Add hover effect
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+                card.style.borderColor = 'var(--neon-cyan)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+                card.style.borderColor = 'var(--border-glass)';
+            });
+            
+            // Add click event for file actions
+            const downloadBtn = card.querySelector('.action-btn:nth-child(1)');
+            const deleteBtn = card.querySelector('.action-btn:nth-child(2)');
+            
+            downloadBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                downloadFile(file);
+            });
+            
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteFile(file.id);
+            });
+            
+            // Card click to open/preview
+            card.addEventListener('click', () => {
+                previewFile(file);
+            });
+            
+            return card;
+        }
+
+        // Fungsi untuk membuat tombol
+        function createButton(icon, text, type = 'primary') {
+            const button = document.createElement('button');
+            button.innerHTML = `<i class="${icon}"></i> ${text}`;
+            button.style.cssText = `
+                padding: 10px 20px;
+                background: ${type === 'primary' ? 'linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta))' : 'rgba(255, 255, 255, 0.05)'};
+                border: 1px solid ${type === 'primary' ? 'transparent' : 'var(--border-glass)'};
+                border-radius: 10px;
+                color: white;
+                cursor: pointer;
+                transition: all 0.3s;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            `;
+            
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'translateY(-2px)';
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateY(0)';
+            });
+            
+            return button;
+        }
+
+        // Fungsi untuk mengunggah file (simulasi)
+        function uploadFile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.multiple = true;
+            
+            input.onchange = (e) => {
+                const files = Array.from(e.target.files);
+                const data = getData();
+                
+                files.forEach((file, index) => {
+                    const newFile = {
+                        id: Date.now() + index,
+                        name: file.name,
+                        type: file.name.split('.').pop(),
+                        size: formatFileSize(file.size),
+                        date: new Date().toISOString().split('T')[0],
+                        icon: getFileIcon(file.name)
+                    };
+                    
+                    data.files.unshift(newFile);
+                });
+                
+                saveData(data);
+                renderFileManager(data.files);
+                
+                // Show success message
+                showNotification(`${files.length} file berhasil diunggah!`, 'success');
+            };
+            
+            input.click();
+        }
+
+        // Fungsi untuk membuat folder
+        function createFolder() {
+            const folderName = prompt('Masukkan nama folder:');
+            if (!folderName) return;
+            
+            const data = getData();
+            const newFolder = {
+                id: Date.now(),
+                name: folderName,
+                type: 'folder',
+                size: '0 KB',
+                date: new Date().toISOString().split('T')[0],
+                icon: 'fas fa-folder'
+            };
+            
+            data.files.unshift(newFolder);
+            saveData(data);
+            renderFileManager(data.files);
+            
+            showNotification(`Folder "${folderName}" berhasil dibuat!`, 'success');
+        }
+
+        // Fungsi untuk mencari file
+        function searchFiles(query, files, container) {
+            if (!query.trim()) {
+                // Reset to all files if query is empty
+                container.innerHTML = '';
+                files.forEach(file => {
+                    container.appendChild(createFileCard(file));
+                });
+                return;
+            }
+            
+            const filteredFiles = files.filter(file => 
+                file.name.toLowerCase().includes(query.toLowerCase()) ||
+                file.type.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            container.innerHTML = '';
+            
+            if (filteredFiles.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-secondary);">
+                        <i class="fas fa-search" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>Tidak ada file yang cocok dengan "${query}"</p>
+                    </div>
+                `;
+            } else {
+                filteredFiles.forEach(file => {
+                    container.appendChild(createFileCard(file));
+                });
+            }
+        }
+
+        // Fungsi untuk mendownload file (simulasi)
+        function downloadFile(file) {
+            // Simulate download
+            showNotification(`Mendownload "${file.name}"...`, 'info');
+            
+            // Create a blob and download link (simulation)
+            const content = `Ini adalah konten dari ${file.name}. Ukuran: ${file.size}.`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = file.name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            setTimeout(() => {
+                showNotification(`"${file.name}" berhasil didownload!`, 'success');
+            }, 1000);
+        }
+
+        // Fungsi untuk menghapus file
+        function deleteFile(fileId) {
+            if (!confirm('Apakah Anda yakin ingin menghapus file ini?')) return;
+            
+            const data = getData();
+            const index = data.files.findIndex(f => f.id === fileId);
+            
+            if (index !== -1) {
+                const fileName = data.files[index].name;
+                data.files.splice(index, 1);
+                saveData(data);
+                renderFileManager(data.files);
+                showNotification(`"${fileName}" berhasil dihapus!`, 'success');
+            }
+        }
+
+        // Fungsi untuk preview file
+        function previewFile(file) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(15, 23, 42, 0.95);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1001;
+                backdrop-filter: blur(10px);
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: var(--bg-card);
+                    border-radius: 20px;
+                    padding: 30px;
+                    width: 90%;
+                    max-width: 800px;
+                    max-height: 90vh;
+                    overflow-y: auto;
+                    border: 1px solid var(--border-glass);
+                    position: relative;
+                ">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="display: flex; align-items: center; gap: 10px;">
+                            <i class="${file.icon}"></i> ${file.name}
+                        </h3>
+                        <button id="closePreview" style="
+                            background: none;
+                            border: none;
+                            color: var(--text-secondary);
+                            font-size: 24px;
+                            cursor: pointer;
+                        ">&times;</button>
+                    </div>
+                    
+                    <div style="
+                        background: rgba(15, 23, 42, 0.5);
+                        border-radius: 10px;
+                        padding: 20px;
+                        min-height: 300px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 20px;
+                    ">
+                        <i class="${file.icon}" style="font-size: 72px; color: var(--neon-cyan);"></i>
+                        <div style="text-align: center;">
+                            <div style="font-size: 18px; font-weight: 600; margin-bottom: 10px;">${file.name}</div>
+                            <div style="color: var(--text-secondary);">
+                                Tipe: ${file.type.toUpperCase()} | Ukuran: ${file.size} | Tanggal: ${file.date}
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button class="preview-action-btn" data-action="download">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="preview-action-btn" data-action="share">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                            <button class="preview-action-btn" data-action="rename">
+                                <i class="fas fa-edit"></i> Rename
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Close button
+            document.getElementById('closePreview').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            // Close on background click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+            
+            // Action buttons
+            modal.querySelectorAll('.preview-action-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.dataset.action;
+                    
+                    switch(action) {
+                        case 'download':
+                            downloadFile(file);
+                            break;
+                        case 'share':
+                            showNotification('Fitur share akan segera hadir!', 'info');
+                            break;
+                        case 'rename':
+                            renameFile(file.id);
+                            document.body.removeChild(modal);
+                            break;
+                    }
+                });
+            });
+        }
+
+        // Fungsi untuk mengganti nama file
+        function renameFile(fileId) {
+            const data = getData();
+            const file = data.files.find(f => f.id === fileId);
+            
+            if (!file) return;
+            
+            const newName = prompt('Masukkan nama baru:', file.name);
+            if (!newName || newName === file.name) return;
+            
+            file.name = newName;
+            saveData(data);
+            renderFileManager(data.files);
+            showNotification(`File berhasil diubah menjadi "${newName}"`, 'success');
+        }
+
+        // Fungsi untuk merender Documents
+        function renderDocuments(documents) {
+            const container = document.getElementById('documentsContent');
+            
+            const toolbar = document.createElement('div');
+            toolbar.style.cssText = `
+                display: flex;
+                gap: 10px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            `;
+            
+            const createBtn = createButton('fas fa-plus', 'Dokumen Baru', 'primary');
+            const importBtn = createButton('fas fa-file-import', 'Import Dokumen', 'secondary');
+            
+            toolbar.appendChild(createBtn);
+            toolbar.appendChild(importBtn);
+            
+            const docsList = document.createElement('div');
+            docsList.id = 'docsList';
+            docsList.style.cssText = `
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 15px;
+                margin-top: 20px;
+            `;
+            
+            documents.forEach(doc => {
+                docsList.appendChild(createDocumentCard(doc));
+            });
+            
+            container.innerHTML = '';
+            container.appendChild(toolbar);
+            container.appendChild(docsList);
+            
+            // Event listeners
+            createBtn.addEventListener('click', () => createNewDocument());
+            importBtn.addEventListener('click', () => importDocument());
+        }
+
+        // Fungsi untuk membuat document card
+        function createDocumentCard(doc) {
+            const card = document.createElement('div');
+            card.className = 'doc-card';
+            card.style.cssText = `
+                background: rgba(30, 41, 59, 0.5);
+                border: 1px solid var(--border-glass);
+                border-radius: 15px;
+                padding: 20px;
+                transition: all 0.3s;
+                cursor: pointer;
+            `;
+            
+            card.innerHTML = `
+                <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px;">
+                    <i class="fas fa-file-word" style="font-size: 36px; color: var(--neon-cyan);"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; margin-bottom: 5px;">${doc.name}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">
+                            ${doc.size} • ${doc.type.toUpperCase()}
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="
+                    font-size: 14px;
+                    color: var(--text-secondary);
+                    margin-bottom: 15px;
+                    max-height: 60px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                ">
+                    ${doc.content.substring(0, 100)}${doc.content.length > 100 ? '...' : ''}
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-size: 11px; color: var(--text-secondary);">
+                        ${doc.date}
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="doc-action-btn" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="doc-action-btn" title="Export">
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                        <button class="doc-action-btn" title="Hapus">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Hover effect
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.borderColor = 'var(--neon-cyan)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.borderColor = 'var(--border-glass)';
+            });
+            
+            // Click to edit
+            card.addEventListener('click', () => {
+                editDocument(doc.id);
+            });
+            
+            // Action buttons
+            const editBtn = card.querySelector('.doc-action-btn:nth-child(1)');
+            const exportBtn = card.querySelector('.doc-action-btn:nth-child(2)');
+            const deleteBtn = card.querySelector('.doc-action-btn:nth-child(3)');
+            
+            editBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                editDocument(doc.id);
+            });
+            
+            exportBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                exportDocument(doc);
+            });
+            
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteDocument(doc.id);
+            });
+            
+            return card;
+        }
+
+        // Fungsi untuk membuat dokumen baru
+        function createNewDocument() {
+            const docName = prompt('Masukkan nama dokumen:', 'Dokumen Baru');
+            if (!docName) return;
+            
+            const data = getData();
+            const newDoc = {
+                id: Date.now(),
+                name: docName,
+                type: 'doc',
+                size: '0 KB',
+                date: new Date().toISOString().split('T')[0],
+                content: '<h1>' + docName + '</h1><p>Mulai mengetik di sini...</p>'
+            };
+            
+            data.documents.unshift(newDoc);
+            saveData(data);
+            
+            // Switch to Word Editor with new document
+            showSection('wordEditor');
+            
+            // Wait a bit for section to load, then open editor
+            setTimeout(() => {
+                openWordEditor(newDoc.id);
+            }, 100);
+        }
+
+        // Fungsi untuk mengimport dokumen
+        function importDocument() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.txt,.doc,.docx,.pdf';
+            
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const data = getData();
+                    const newDoc = {
+                        id: Date.now(),
+                        name: file.name,
+                        type: file.name.split('.').pop(),
+                        size: formatFileSize(file.size),
+                        date: new Date().toISOString().split('T')[0],
+                        content: event.target.result
+                    };
+                    
+                    data.documents.unshift(newDoc);
+                    saveData(data);
+                    renderDocuments(data.documents);
+                    showNotification(`"${file.name}" berhasil diimport!`, 'success');
+                };
+                
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+
+        // Fungsi untuk mengedit dokumen
+        function editDocument(docId) {
+            // Switch to Word Editor
+            showSection('wordEditor');
+            
+            // Wait a bit for section to load, then open editor
+            setTimeout(() => {
+                openWordEditor(docId);
+            }, 100);
+        }
+
+        // Fungsi untuk mengexport dokumen
+        function exportDocument(doc) {
+            const blob = new Blob([doc.content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = doc.name + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification(`"${doc.name}" berhasil diexport!`, 'success');
+        }
+
+        // Fungsi untuk menghapus dokumen
+        function deleteDocument(docId) {
+            if (!confirm('Apakah Anda yakin ingin menghapus dokumen ini?')) return;
+            
+            const data = getData();
+            const index = data.documents.findIndex(d => d.id === docId);
+            
+            if (index !== -1) {
+                const docName = data.documents[index].name;
+                data.documents.splice(index, 1);
+                saveData(data);
+                renderDocuments(data.documents);
+                showNotification(`"${docName}" berhasil dihapus!`, 'success');
+            }
+        }
+
+        // Fungsi untuk merender Links
+        function renderLinks(links) {
+            const container = document.getElementById('linksContent');
+            
+            const toolbar = document.createElement('div');
+            toolbar.style.cssText = `
+                display: flex;
+                gap: 10px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            `;
+            
+            const addBtn = createButton('fas fa-plus', 'Tambah Tautan', 'primary');
+            const categories = [...new Set(links.map(l => l.category))];
+            
+            // Category filter
+            const filterSelect = document.createElement('select');
+            filterSelect.style.cssText = `
+                padding: 10px 15px;
+                background: rgba(15, 23, 42, 0.7);
+                border: 1px solid var(--border-glass);
+                border-radius: 10px;
+                color: var(--text-primary);
+                min-width: 150px;
+            `;
+            
+            filterSelect.innerHTML = `
+                <option value="all">Semua Kategori</option>
+                ${categories.map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+            `;
+            
+            toolbar.appendChild(addBtn);
+            toolbar.appendChild(filterSelect);
+            
+            const linksGrid = document.createElement('div');
+            linksGrid.id = 'linksGrid';
+            linksGrid.style.cssText = `
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+                margin-top: 20px;
+            `;
+            
+            // Render all links initially
+            renderLinksGrid(links, linksGrid);
+            
+            container.innerHTML = '';
+            container.appendChild(toolbar);
+            container.appendChild(linksGrid);
+            
+            // Event listeners
+            addBtn.addEventListener('click', () => addNewLink());
+            filterSelect.addEventListener('change', (e) => {
+                const filteredLinks = e.target.value === 'all' 
+                    ? links 
+                    : links.filter(l => l.category === e.target.value);
+                renderLinksGrid(filteredLinks, linksGrid);
+            });
+        }
+
+        // Fungsi untuk merender grid tautan
+        function renderLinksGrid(links, container) {
+            container.innerHTML = '';
+            
+            if (links.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-secondary);">
+                        <i class="fas fa-link" style="font-size: 48px; margin-bottom: 15px;"></i>
+                        <p>Tidak ada tautan yang ditemukan</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            links.forEach(link => {
+                const linkCard = createLinkCard(link);
+                container.appendChild(linkCard);
+            });
+        }
+
+        // Fungsi untuk membuat link card
+        function createLinkCard(link) {
+            const card = document.createElement('div');
+            card.className = 'link-card';
+            card.style.cssText = `
+                background: rgba(30, 41, 59, 0.5);
+                border: 1px solid var(--border-glass);
+                border-radius: 15px;
+                padding: 20px;
+                transition: all 0.3s;
+                cursor: pointer;
+                position: relative;
+            `;
+            
+            card.innerHTML = `
+                <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px;">
+                    <i class="${link.icon}" style="font-size: 32px; color: var(--neon-cyan);"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; margin-bottom: 5px; font-size: 16px;">${link.name}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">
+                            ${link.category}
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="
+                    font-size: 12px;
+                    color: var(--text-secondary);
+                    margin-bottom: 15px;
+                    word-break: break-all;
+                ">
+                    ${link.url}
+                </div>
+                
+                <div style="display: flex; gap: 5px; position: absolute; top: 10px; right: 10px;">
+                    <button class="link-action-btn" title="Buka">
+                        <i class="fas fa-external-link-alt"></i>
+                    </button>
+                    <button class="link-action-btn" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="link-action-btn" title="Hapus">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            
+            // Hover effect
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.borderColor = 'var(--neon-cyan)';
+                card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.borderColor = 'var(--border-glass)';
+                card.style.boxShadow = 'none';
+            });
+            
+            // Card click to open link
+            card.addEventListener('click', () => {
+                window.open(link.url, '_blank');
+            });
+            
+            // Action buttons
+            const openBtn = card.querySelector('.link-action-btn:nth-child(1)');
+            const editBtn = card.querySelector('.link-action-btn:nth-child(2)');
+            const deleteBtn = card.querySelector('.link-action-btn:nth-child(3)');
+            
+            openBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.open(link.url, '_blank');
+            });
+            
+            editBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                editLink(link.id);
+            });
+            
+            deleteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                deleteLink(link.id);
+            });
+            
+            return card;
+        }
+
+        // Fungsi untuk menambah tautan baru
+        function addNewLink() {
+            const name = prompt('Masukkan nama tautan:', 'Website Baru');
+            if (!name) return;
+            
+            const url = prompt('Masukkan URL:', 'https://');
+            if (!url) return;
+            
+            const category = prompt('Masukkan kategori:', 'Umum');
+            
+            const data = getData();
+            const newLink = {
+                id: Date.now(),
+                name: name,
+                url: url.startsWith('http') ? url : 'https://' + url,
+                icon: 'fas fa-globe',
+                category: category || 'Umum'
+            };
+            
+            data.links.unshift(newLink);
+            saveData(data);
+            renderLinks(data.links);
+            showNotification(`Tautan "${name}" berhasil ditambahkan!`, 'success');
+        }
+
+        // Fungsi untuk mengedit tautan
+        function editLink(linkId) {
+            const data = getData();
+            const link = data.links.find(l => l.id === linkId);
+            
+            if (!link) return;
+            
+            const name = prompt('Edit nama tautan:', link.name);
+            if (!name) return;
+            
+            const url = prompt('Edit URL:', link.url);
+            if (!url) return;
+            
+            const category = prompt('Edit kategori:', link.category);
+            
+            link.name = name;
+            link.url = url.startsWith('http') ? url : 'https://' + url;
+            link.category = category || link.category;
+            
+            saveData(data);
+            renderLinks(data.links);
+            showNotification(`Tautan berhasil diperbarui!`, 'success');
+        }
+
+        // Fungsi untuk menghapus tautan
+        function deleteLink(linkId) {
+            if (!confirm('Apakah Anda yakin ingin menghapus tautan ini?')) return;
+            
+            const data = getData();
+            const index = data.links.findIndex(l => l.id === linkId);
+            
+            if (index !== -1) {
+                const linkName = data.links[index].name;
+                data.links.splice(index, 1);
+                saveData(data);
+                renderLinks(data.links);
+                showNotification(`Tautan "${linkName}" berhasil dihapus!`, 'success');
+            }
+        }
+
+        // Fungsi untuk merender Word Editor
+        function renderWordEditor(wordDocs) {
+            const container = document.getElementById('wordEditorContent');
+            
+            container.innerHTML = `
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <select id="wordDocSelect" style="
+                        padding: 10px 15px;
+                        background: rgba(15, 23, 42, 0.7);
+                        border: 1px solid var(--border-glass);
+                        border-radius: 10px;
+                        color: var(--text-primary);
+                        min-width: 200px;
+                    ">
+                        <option value="">Pilih dokumen atau buat baru</option>
+                        ${wordDocs.map(doc => `<option value="${doc.id}">${doc.name}</option>`).join('')}
+                    </select>
+                    
+                    <button id="newWordDoc" class="nav-btn" style="padding: 10px 20px;">
+                        <i class="fas fa-plus"></i> Dokumen Baru
+                    </button>
+                    
+                    <button id="saveWordDoc" class="nav-btn" style="padding: 10px 20px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <button class="word-tool-btn" data-command="bold">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="italic">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="underline">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="insertUnorderedList">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="insertOrderedList">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="justifyLeft">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="justifyCenter">
+                        <i class="fas fa-align-center"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="justifyRight">
+                        <i class="fas fa-align-right"></i>
+                    </button>
+                    <button class="word-tool-btn" data-command="justifyFull">
+                        <i class="fas fa-align-justify"></i>
+                    </button>
+                    
+                    <select id="fontSize" style="
+                        padding: 8px;
+                        background: rgba(15, 23, 42, 0.7);
+                        border: 1px solid var(--border-glass);
+                        border-radius: 8px;
+                        color: var(--text-primary);
+                    ">
+                        <option value="1">8pt</option>
+                        <option value="2">10pt</option>
+                        <option value="3" selected>12pt</option>
+                        <option value="4">14pt</option>
+                        <option value="5">18pt</option>
+                        <option value="6">24pt</option>
+                        <option value="7">36pt</option>
+                    </select>
+                    
+                    <select id="fontFamily" style="
+                        padding: 8px;
+                        background: rgba(15, 23, 42, 0.7);
+                        border: 1px solid var(--border-glass);
+                        border-radius: 8px;
+                        color: var(--text-primary;
+                        min-width: 120px;
+                    ">
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                    </select>
+                    
+                    <input type="color" id="fontColor" value="#ffffff" style="
+                        width: 40px;
+                        height: 35px;
+                        border: 1px solid var(--border-glass);
+                        border-radius: 8px;
+                        background: rgba(15, 23, 42, 0.7);
+                    ">
+                </div>
+                
+                <div id="wordEditorArea" contenteditable="true" style="
+                    min-height: 500px;
+                    background: rgba(15, 23, 42, 0.7);
+                    border: 1px solid var(--border-glass);
+                    border-radius: 10px;
+                    padding: 20px;
+                    overflow-y: auto;
+                    color: var(--text-primary);
+                    line-height: 1.6;
+                ">
+                    <h1>Word Editor</h1>
+                    <p>Pilih dokumen dari dropdown atau buat dokumen baru untuk mulai mengetik.</p>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 15px; color: var(--text-secondary); font-size: 14px;">
+                    <div id="wordStatus">Siap</div>
+                    <div id="wordCharCount">0 karakter</div>
+                </div>
+            `;
+            
+            // Event listeners for Word Editor
+            document.getElementById('newWordDoc').addEventListener('click', () => {
+                const docName = prompt('Masukkan nama dokumen:', 'Dokumen Baru');
+                if (!docName) return;
+                
+                const data = getData();
+                const newDoc = {
+                    id: Date.now(),
+                    name: docName,
+                    content: '<h1>' + docName + '</h1><p>Mulai mengetik di sini...</p>',
+                    lastModified: new Date().toISOString()
+                };
+                
+                data.wordDocuments.unshift(newDoc);
+                saveData(data);
+                
+                // Update dropdown
+                updateWordDocSelect(data.wordDocuments);
+                
+                // Select the new document
+                document.getElementById('wordDocSelect').value = newDoc.id;
+                document.getElementById('wordEditorArea').innerHTML = newDoc.content;
+                
+                updateCharCount();
+                showNotification(`Dokumen "${docName}" berhasil dibuat!`, 'success');
+            });
+            
+            document.getElementById('saveWordDoc').addEventListener('click', saveCurrentWordDoc);
+            
+            document.getElementById('wordDocSelect').addEventListener('change', function() {
+                const docId = parseInt(this.value);
+                if (!docId) {
+                    document.getElementById('wordEditorArea').innerHTML = 
+                        '<h1>Word Editor</h1><p>Pilih dokumen dari dropdown atau buat dokumen baru untuk mulai mengetik.</p>';
+                    updateCharCount();
+                    return;
+                }
+                
+                openWordEditor(docId);
+            });
+            
+            // Toolbar buttons
+            document.querySelectorAll('.word-tool-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const command = this.dataset.command;
+                    document.execCommand(command, false, null);
+                    document.getElementById('wordEditorArea').focus();
+                });
+            });
+            
+            // Font size
+            document.getElementById('fontSize').addEventListener('change', function() {
+                document.execCommand('fontSize', false, this.value);
+                document.getElementById('wordEditorArea').focus();
+            });
+            
+            // Font family
+            document.getElementById('fontFamily').addEventListener('change', function() {
+                document.execCommand('fontName', false, this.value);
+                document.getElementById('wordEditorArea').focus();
+            });
+            
+            // Font color
+            document.getElementById('fontColor').addEventListener('input', function() {
+                document.execCommand('foreColor', false, this.value);
+                document.getElementById('wordEditorArea').focus();
+            });
+            
+            // Character count
+            document.getElementById('wordEditorArea').addEventListener('input', updateCharCount);
+            
+            // Auto-save every 30 seconds
+            let autoSaveInterval;
+            document.getElementById('wordEditorArea').addEventListener('focus', () => {
+                autoSaveInterval = setInterval(() => {
+                    const docSelect = document.getElementById('wordDocSelect');
+                    if (docSelect.value) {
+                        saveCurrentWordDoc(true);
+                    }
+                }, 30000);
+            });
+            
+            document.getElementById('wordEditorArea').addEventListener('blur', () => {
+                clearInterval(autoSaveInterval);
+            });
+            
+            // Initialize
+            updateCharCount();
+        }
+
+        // Fungsi untuk membuka editor Word dengan dokumen tertentu
+        function openWordEditor(docId) {
+            const data = getData();
+            const doc = data.wordDocuments.find(d => d.id === docId);
+            
+            if (!doc) return;
+            
+            document.getElementById('wordEditorArea').innerHTML = doc.content;
+            updateCharCount();
+            
+            // Update status
+            document.getElementById('wordStatus').textContent = `Membuka: ${doc.name}`;
+        }
+
+        // Fungsi untuk menyimpan dokumen Word saat ini
+        function saveCurrentWordDoc(silent = false) {
+            const docSelect = document.getElementById('wordDocSelect');
+            const docId = parseInt(docSelect.value);
+            
+            if (!docId) {
+                if (!silent) alert('Pilih dokumen terlebih dahulu atau buat dokumen baru!');
+                return;
+            }
+            
+            const content = document.getElementById('wordEditorArea').innerHTML;
+            
+            const data = getData();
+            const docIndex = data.wordDocuments.findIndex(d => d.id === docId);
+            
+            if (docIndex !== -1) {
+                data.wordDocuments[docIndex].content = content;
+                data.wordDocuments[docIndex].lastModified = new Date().toISOString();
+                saveData(data);
+                
+                if (!silent) {
+                    showNotification(`Dokumen berhasil disimpan!`, 'success');
+                }
+            }
+        }
+
+        // Fungsi untuk memperbarui dropdown dokumen Word
+        function updateWordDocSelect(wordDocs) {
+            const select = document.getElementById('wordDocSelect');
+            if (!select) return;
+            
+            const currentValue = select.value;
+            select.innerHTML = `
+                <option value="">Pilih dokumen atau buat baru</option>
+                ${wordDocs.map(doc => `<option value="${doc.id}">${doc.name}</option>`).join('')}
+            `;
+            
+            select.value = currentValue;
+        }
+
+        // Fungsi untuk memperbarui hitungan karakter
+        function updateCharCount() {
+            const editor = document.getElementById('wordEditorArea');
+            if (!editor) return;
+            
+            const text = editor.textContent || '';
+            const charCount = text.length;
+            const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            
+            document.getElementById('wordCharCount').textContent = 
+                `${charCount} karakter, ${wordCount} kata`;
+        }
+
+        // Fungsi untuk merender Excel Editor
+        function renderExcelEditor(excelSheets) {
+            const container = document.getElementById('excelEditorContent');
+            
+            container.innerHTML = `
+                <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <select id="excelSheetSelect" style="
+                        padding: 10px 15px;
+                        background: rgba(15, 23, 42, 0.7);
+                        border: 1px solid var(--border-glass);
+                        border-radius: 10px;
+                        color: var(--text-primary);
+                        min-width: 200px;
+                    ">
+                        <option value="">Pilih sheet atau buat baru</option>
+                        ${excelSheets.map(sheet => `<option value="${sheet.id}">${sheet.name}</option>`).join('')}
+                    </select>
+                    
+                    <button id="newExcelSheet" class="nav-btn" style="padding: 10px 20px;">
+                        <i class="fas fa-plus"></i> Sheet Baru
+                    </button>
+                    
+                    <button id="saveExcelSheet" class="nav-btn" style="padding: 10px 20px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                    
+                    <button id="addExcelRow" class="nav-btn" style="padding: 10px 20px;">
+                        <i class="fas fa-plus"></i> Tambah Baris
+                    </button>
+                    
+                    <button id="addExcelColumn" class="nav-btn" style="padding: 10px 20px;">
+                        <i class="fas fa-plus"></i> Tambah Kolom
+                    </button>
+                </div>
+                
+                <div style="overflow-x: auto; margin-bottom: 20px;">
+                    <table id="excelTable" style="
+                        width: 100%;
+                        border-collapse: collapse;
+                        background: rgba(15, 23, 42, 0.7);
+                        border: 1px solid var(--border-glass);
+                        border-radius: 10px;
+                        overflow: hidden;
+                    ">
+                        <thead>
+                            <tr id="excelHeaderRow">
+                                <th style="
+                                    padding: 12px;
+                                    border: 1px solid var(--border-glass);
+                                    background: rgba(30, 41, 59, 0.9);
+                                    text-align: center;
+                                    min-width: 50px;
+                                    position: sticky;
+                                    left: 0;
+                                    z-index: 10;
+                                "></th>
+                                <!-- Column headers will be added here -->
+                            </tr>
+                        </thead>
+                        <tbody id="excelTableBody">
+                            <!-- Rows will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <div style="flex: 1;">
+                        <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Formula Bar</div>
+                        <input type="text" id="formulaBar" placeholder="Masukkan formula (contoh: =SUM(A1:B5))" style="
+                            width: 100%;
+                            padding: 12px;
+                            background: rgba(15, 23, 42, 0.7);
+                            border: 1px solid var(--border-glass);
+                            border-radius: 8px;
+                            color: var(--text-primary);
+                        ">
+                    </div>
+                    
+                    <div style="min-width: 200px;">
+                        <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 5px;">Fungsi Cepat</div>
+                        <select id="quickFunctions" style="
+                            width: 100%;
+                            padding: 12px;
+                            background: rgba(15, 23, 42, 0.7);
+                            border: 1px solid var(--border-glass);
+                            border-radius: 8px;
+                            color: var(--text-primary);
+                        ">
+                            <option value="">Pilih fungsi...</option>
+                            <option value="SUM">SUM - Jumlahkan</option>
+                            <option value="AVERAGE">AVERAGE - Rata-rata</option>
+                            <option value="MAX">MAX - Nilai maksimum</option>
+                            <option value="MIN">MIN - Nilai minimum</option>
+                            <option value="COUNT">COUNT - Hitung sel</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="
+                    background: rgba(15, 23, 42, 0.5);
+                    border: 1px solid var(--border-glass);
+                    border-radius: 10px;
+                    padding: 15px;
+                    margin-top: 20px;
+                ">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <div style="font-size: 14px; color: var(--text-secondary;">Rumus yang Aktif</div>
+                        <div style="font-size: 14px; color: var(--neon-cyan);" id="activeCellInfo">A1</div>
+                    </div>
+                    <div id="activeFormula" style="
+                        font-family: monospace;
+                        padding: 10px;
+                        background: rgba(0, 0, 0, 0.3);
+                        border-radius: 5px;
+                        min-height: 30px;
+                        color: var(--text-primary);
+                    "></div>
+                </div>
+            `;
+            
+            // Initialize with default sheet if available
+            if (excelSheets.length > 0) {
+                renderExcelTable(excelSheets[0]);
+                document.getElementById('excelSheetSelect').value = excelSheets[0].id;
+            }
+            
+            // Event listeners for Excel Editor
+            document.getElementById('newExcelSheet').addEventListener('click', () => {
+                const sheetName = prompt('Masukkan nama sheet:', 'Sheet Baru');
+                if (!sheetName) return;
+                
+                const data = getData();
+                const newSheet = {
+                    id: Date.now(),
+                    name: sheetName,
+                    data: [
+                        ["A", "B", "C", "D"],
+                        ["", "", "", ""],
+                        ["", "", "", ""],
+                        ["", "", "", ""]
+                    ],
+                    lastModified: new Date().toISOString()
+                };
+                
+                data.excelSheets.unshift(newSheet);
+                saveData(data);
+                
+                // Update dropdown
+                updateExcelSheetSelect(data.excelSheets);
+                
+                // Select the new sheet
+                document.getElementById('excelSheetSelect').value = newSheet.id;
+                renderExcelTable(newSheet);
+                
+                showNotification(`Sheet "${sheetName}" berhasil dibuat!`, 'success');
+            });
+            
+            document.getElementById('saveExcelSheet').addEventListener('click', saveCurrentExcelSheet);
+            
+            document.getElementById('excelSheetSelect').addEventListener('change', function() {
+                const sheetId = parseInt(this.value);
+                if (!sheetId) return;
+                
+                openExcelSheet(sheetId);
+            });
+            
+            document.getElementById('addExcelRow').addEventListener('click', addExcelRow);
+            document.getElementById('addExcelColumn').addEventListener('click', addExcelColumn);
+            
+            document.getElementById('quickFunctions').addEventListener('change', function() {
+                const func = this.value;
+                if (!func) return;
+                
+                const formulaBar = document.getElementById('formulaBar');
+                formulaBar.value = `=${func}()`;
+                formulaBar.focus();
+                this.value = '';
+            });
+            
+            // Formula bar
+            document.getElementById('formulaBar').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    applyFormula(this.value);
+                    this.value = '';
+                }
+            });
+        }
+
+        // Fungsi untuk merender tabel Excel
+        function renderExcelTable(sheet) {
+            if (!sheet || !sheet.data) return;
+            
+            const tableBody = document.getElementById('excelTableBody');
+            const headerRow = document.getElementById('excelHeaderRow');
+            
+            // Clear existing table
+            tableBody.innerHTML = '';
+            
+            // Create column headers (A, B, C, ...)
+            headerRow.innerHTML = '<th style="padding: 12px; border: 1px solid var(--border-glass); background: rgba(30, 41, 59, 0.9); text-align: center; min-width: 50px; position: sticky; left: 0; z-index: 10;"></th>';
+            
+            const colCount = sheet.data[0] ? sheet.data[0].length : 5;
+            
+            for (let i = 0; i < colCount; i++) {
+                const colLetter = String.fromCharCode(65 + i);
+                const th = document.createElement('th');
+                th.textContent = colLetter;
+                th.style.cssText = `
+                    padding: 12px;
+                    border: 1px solid var(--border-glass);
+                    background: rgba(30, 41, 59, 0.9);
+                    text-align: center;
+                    min-width: 100px;
+                    font-weight: 600;
+                    color: var(--neon-cyan);
+                `;
+                headerRow.appendChild(th);
+            }
+            
+            // Create rows
+            const rowCount = sheet.data.length || 10;
+            
+            for (let i = 0; i < rowCount; i++) {
+                const row = document.createElement('tr');
+                
+                // Row number cell
+                const rowNumCell = document.createElement('td');
+                rowNumCell.textContent = i + 1;
+                rowNumCell.style.cssText = `
+                    padding: 12px;
+                    border: 1px solid var(--border-glass);
+                    background: rgba(30, 41, 59, 0.9);
+                    text-align: center;
+                    min-width: 50px;
+                    font-weight: 600;
+                    color: var(--neon-cyan);
+                    position: sticky;
+                    left: 0;
+                    z-index: 5;
+                `;
+                row.appendChild(rowNumCell);
+                
+                // Data cells
+                for (let j = 0; j < colCount; j++) {
+                    const cell = document.createElement('td');
+                    const cellId = `${String.fromCharCode(65 + j)}${i + 1}`;
+                    
+                    cell.dataset.cellId = cellId;
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    cell.contentEditable = true;
+                    
+                    // Get cell value from sheet data
+                    const cellValue = sheet.data[i] && sheet.data[i][j] !== undefined 
+                        ? sheet.data[i][j] 
+                        : '';
+                    
+                    cell.textContent = cellValue;
+                    
+                    // Check if it's a formula
+                    if (cellValue && cellValue.startsWith('=')) {
+                        try {
+                            const result = evaluateFormula(cellValue, sheet.data);
+                            cell.textContent = result;
+                            cell.dataset.formula = cellValue;
+                        } catch (e) {
+                            cell.textContent = '#ERROR!';
+                            cell.dataset.formula = cellValue;
+                        }
+                    }
+                    
+                    cell.style.cssText = `
+                        padding: 8px;
+                        border: 1px solid var(--border-glass);
+                        min-width: 100px;
+                        min-height: 40px;
+                        outline: none;
+                        background: ${i % 2 === 0 ? 'rgba(15, 23, 42, 0.5)' : 'rgba(15, 23, 42, 0.7)'};
+                    `;
+                    
+                    // Cell click event
+                    cell.addEventListener('click', function() {
+                        // Remove previous selection
+                        document.querySelectorAll('.excel-cell-selected').forEach(c => {
+                            c.classList.remove('excel-cell-selected');
+                        });
+                        
+                        // Add selection to this cell
+                        this.classList.add('excel-cell-selected');
+                        
+                        // Update formula bar and active cell info
+                        const formulaBar = document.getElementById('formulaBar');
+                        const activeCellInfo = document.getElementById('activeCellInfo');
+                        const activeFormula = document.getElementById('activeFormula');
+                        
+                        activeCellInfo.textContent = cellId;
+                        
+                        if (this.dataset.formula) {
+                            formulaBar.value = this.dataset.formula;
+                            activeFormula.textContent = this.dataset.formula;
+                        } else {
+                            formulaBar.value = this.textContent;
+                            activeFormula.textContent = this.textContent || '(kosong)';
+                        }
+                    });
+                    
+                    // Cell input event
+                    cell.addEventListener('input', function() {
+                        const cellId = this.dataset.cellId;
+                        const activeCellInfo = document.getElementById('activeCellInfo');
+                        const activeFormula = document.getElementById('activeFormula');
+                        
+                        activeCellInfo.textContent = cellId;
+                        activeFormula.textContent = this.textContent || '(kosong)';
+                        
+                        // Check if input starts with = for formula
+                        if (this.textContent.startsWith('=')) {
+                            try {
+                                const result = evaluateFormula(this.textContent, sheet.data);
+                                this.textContent = result;
+                                this.dataset.formula = this.textContent;
+                            } catch (e) {
+                                this.textContent = '#ERROR!';
+                                this.dataset.formula = this.textContent;
+                            }
+                        } else {
+                            delete this.dataset.formula;
+                        }
+                    });
+                    
+                    row.appendChild(cell);
+                }
+                
+                tableBody.appendChild(row);
+            }
+            
+            // Add selection to first cell
+            const firstCell = tableBody.querySelector('td[data-cell-id="A1"]');
+            if (firstCell) {
+                firstCell.click();
+            }
+        }
+
+        // Fungsi untuk membuka sheet Excel
+        function openExcelSheet(sheetId) {
+            const data = getData();
+            const sheet = data.excelSheets.find(s => s.id === sheetId);
+            
+            if (!sheet) return;
+            
+            renderExcelTable(sheet);
+            
+            // Update active cell info
+            document.getElementById('activeCellInfo').textContent = 'A1';
+            document.getElementById('activeFormula').textContent = '';
+            document.getElementById('formulaBar').value = '';
+        }
+
+        // Fungsi untuk menyimpan sheet Excel saat ini
+        function saveCurrentExcelSheet() {
+            const sheetSelect = document.getElementById('excelSheetSelect');
+            const sheetId = parseInt(sheetSelect.value);
+            
+            if (!sheetId) {
+                alert('Pilih sheet terlebih dahulu atau buat sheet baru!');
+                return;
+            }
+            
+            // Get all cells and rebuild data array
+            const tableBody = document.getElementById('excelTableBody');
+            const rows = tableBody.querySelectorAll('tr');
+            const data = [];
+            
+            rows.forEach((row, rowIndex) => {
+                const cells = row.querySelectorAll('td[data-cell-id]');
+                const rowData = [];
+                
+                cells.forEach((cell, colIndex) => {
+                    // Get formula if exists, otherwise get value
+                    if (cell.dataset.formula) {
+                        rowData[colIndex] = cell.dataset.formula;
+                    } else {
+                        rowData[colIndex] = cell.textContent;
+                    }
+                });
+                
+                data[rowIndex] = rowData;
+            });
+            
+            // Update sheet data
+            const allData = getData();
+            const sheetIndex = allData.excelSheets.findIndex(s => s.id === sheetId);
+            
+            if (sheetIndex !== -1) {
+                allData.excelSheets[sheetIndex].data = data;
+                allData.excelSheets[sheetIndex].lastModified = new Date().toISOString();
+                saveData(allData);
+                
+                showNotification(`Sheet berhasil disimpan!`, 'success');
+            }
+        }
+
+        // Fungsi untuk menambahkan baris Excel
+        function addExcelRow() {
+            const tableBody = document.getElementById('excelTableBody');
+            const rows = tableBody.querySelectorAll('tr');
+            const colCount = rows[0] ? rows[0].querySelectorAll('td[data-cell-id]').length : 5;
+            const rowCount = rows.length;
+            
+            const newRow = document.createElement('tr');
+            
+            // Row number cell
+            const rowNumCell = document.createElement('td');
+            rowNumCell.textContent = rowCount + 1;
+            rowNumCell.style.cssText = `
+                padding: 12px;
+                border: 1px solid var(--border-glass);
+                background: rgba(30, 41, 59, 0.9);
+                text-align: center;
+                min-width: 50px;
+                font-weight: 600;
+                color: var(--neon-cyan);
+                position: sticky;
+                left: 0;
+                z-index: 5;
+            `;
+            newRow.appendChild(rowNumCell);
+            
+            // Data cells
+            for (let j = 0; j < colCount; j++) {
+                const cell = document.createElement('td');
+                const cellId = `${String.fromCharCode(65 + j)}${rowCount + 1}`;
+                
+                cell.dataset.cellId = cellId;
+                cell.dataset.row = rowCount;
+                cell.dataset.col = j;
+                cell.contentEditable = true;
+                cell.textContent = '';
+                
+                cell.style.cssText = `
+                    padding: 8px;
+                    border: 1px solid var(--border-glass);
+                    min-width: 100px;
+                    min-height: 40px;
+                    outline: none;
+                    background: ${rowCount % 2 === 0 ? 'rgba(15, 23, 42, 0.5)' : 'rgba(15, 23, 42, 0.7)'};
+                `;
+                
+                // Cell click event
+                cell.addEventListener('click', function() {
+                    // Remove previous selection
+                    document.querySelectorAll('.excel-cell-selected').forEach(c => {
+                        c.classList.remove('excel-cell-selected');
+                    });
+                    
+                    // Add selection to this cell
+                    this.classList.add('excel-cell-selected');
+                    
+                    // Update formula bar and active cell info
+                    const formulaBar = document.getElementById('formulaBar');
+                    const activeCellInfo = document.getElementById('activeCellInfo');
+                    const activeFormula = document.getElementById('activeFormula');
+                    
+                    activeCellInfo.textContent = cellId;
+                    
+                    if (this.dataset.formula) {
+                        formulaBar.value = this.dataset.formula;
+                        activeFormula.textContent = this.dataset.formula;
+                    } else {
+                        formulaBar.value = this.textContent;
+                        activeFormula.textContent = this.textContent || '(kosong)';
+                    }
+                });
+                
+                // Cell input event
+                cell.addEventListener('input', function() {
+                    const cellId = this.dataset.cellId;
+                    const activeCellInfo = document.getElementById('activeCellInfo');
+                    const activeFormula = document.getElementById('activeFormula');
+                    
+                    activeCellInfo.textContent = cellId;
+                    activeFormula.textContent = this.textContent || '(kosong)';
+                    
+                    // Check if input starts with = for formula
+                    if (this.textContent.startsWith('=')) {
+                        try {
+                            // For simplicity, we'll just save the formula text
+                            this.dataset.formula = this.textContent;
+                        } catch (e) {
+                            this.textContent = '#ERROR!';
+                            this.dataset.formula = this.textContent;
+                        }
+                    } else {
+                        delete this.dataset.formula;
+                    }
+                });
+                
+                newRow.appendChild(cell);
+            }
+            
+            tableBody.appendChild(newRow);
+            
+            // Update header row numbers
+            updateExcelRowNumbers();
+            
+            showNotification('Baris baru berhasil ditambahkan!', 'success');
+        }
+
+        // Fungsi untuk menambahkan kolom Excel
+        function addExcelColumn() {
+            const headerRow = document.getElementById('excelHeaderRow');
+            const tableBody = document.getElementById('excelTableBody');
+            const rows = tableBody.querySelectorAll('tr');
+            const colCount = headerRow.querySelectorAll('th').length - 1; // Excluding row number column
+            
+            // Add column header
+            const colLetter = String.fromCharCode(65 + colCount);
+            const th = document.createElement('th');
+            th.textContent = colLetter;
+            th.style.cssText = `
+                padding: 12px;
+                border: 1px solid var(--border-glass);
+                background: rgba(30, 41, 59, 0.9);
+                text-align: center;
+                min-width: 100px;
+                font-weight: 600;
+                color: var(--neon-cyan);
+            `;
+            headerRow.appendChild(th);
+            
+            // Add column cells to each row
+            rows.forEach((row, rowIndex) => {
+                const cell = document.createElement('td');
+                const cellId = `${colLetter}${rowIndex + 1}`;
+                
+                cell.dataset.cellId = cellId;
+                cell.dataset.row = rowIndex;
+                cell.dataset.col = colCount;
+                cell.contentEditable = true;
+                cell.textContent = '';
+                
+                cell.style.cssText = `
+                    padding: 8px;
+                    border: 1px solid var(--border-glass);
+                    min-width: 100px;
+                    min-height: 40px;
+                    outline: none;
+                    background: ${rowIndex % 2 === 0 ? 'rgba(15, 23, 42, 0.5)' : 'rgba(15, 23, 42, 0.7)'};
+                `;
+                
+                // Cell click event
+                cell.addEventListener('click', function() {
+                    // Remove previous selection
+                    document.querySelectorAll('.excel-cell-selected').forEach(c => {
+                        c.classList.remove('excel-cell-selected');
+                    });
+                    
+                    // Add selection to this cell
+                    this.classList.add('excel-cell-selected');
+                    
+                    // Update formula bar and active cell info
+                    const formulaBar = document.getElementById('formulaBar');
+                    const activeCellInfo = document.getElementById('activeCellInfo');
+                    const activeFormula = document.getElementById('activeFormula');
+                    
+                    activeCellInfo.textContent = cellId;
+                    
+                    if (this.dataset.formula) {
+                        formulaBar.value = this.dataset.formula;
+                        activeFormula.textContent = this.dataset.formula;
+                    } else {
+                        formulaBar.value = this.textContent;
+                        activeFormula.textContent = this.textContent || '(kosong)';
+                    }
+                });
+                
+                // Cell input event
+                cell.addEventListener('input', function() {
+                    const cellId = this.dataset.cellId;
+                    const activeCellInfo = document.getElementById('activeCellInfo');
+                    const activeFormula = document.getElementById('activeFormula');
+                    
+                    activeCellInfo.textContent = cellId;
+                    activeFormula.textContent = this.textContent || '(kosong)';
+                    
+                    // Check if input starts with = for formula
+                    if (this.textContent.startsWith('=')) {
+                        try {
+                            // For simplicity, we'll just save the formula text
+                            this.dataset.formula = this.textContent;
+                        } catch (e) {
+                            this.textContent = '#ERROR!';
+                            this.dataset.formula = this.textContent;
+                        }
+                    } else {
+                        delete this.dataset.formula;
+                    }
+                });
+                
+                row.appendChild(cell);
+            });
+            
+            showNotification('Kolom baru berhasil ditambahkan!', 'success');
+        }
+
+        // Fungsi untuk memperbarui nomor baris Excel
+        function updateExcelRowNumbers() {
+            const tableBody = document.getElementById('excelTableBody');
+            const rows = tableBody.querySelectorAll('tr');
+            
+            rows.forEach((row, index) => {
+                const rowNumCell = row.querySelector('td:first-child');
+                if (rowNumCell) {
+                    rowNumCell.textContent = index + 1;
+                }
+            });
+        }
+
+        // Fungsi untuk mengevaluasi formula Excel sederhana
+        function evaluateFormula(formula, data) {
+            // Remove = from beginning
+            formula = formula.substring(1).toUpperCase();
+            
+            // Simple formula evaluation for demo purposes
+            // In a real app, you would use a proper formula parser
+            
+            // SUM function
+            if (formula.startsWith('SUM(')) {
+                const range = formula.substring(4, formula.length - 1);
+                const [start, end] = range.split(':');
+                
+                // For simplicity, just return a placeholder value
+                return 'Σ' + range;
+            }
+            
+            // AVERAGE function
+            if (formula.startsWith('AVERAGE(')) {
+                const range = formula.substring(8, formula.length - 1);
+                return 'AVG' + range;
+            }
+            
+            // Other functions
+            if (formula.startsWith('MAX(')) {
+                return 'MAX' + formula.substring(4, formula.length - 1);
+            }
+            
+            if (formula.startsWith('MIN(')) {
+                return 'MIN' + formula.substring(4, formula.length - 1);
+            }
+            
+            if (formula.startsWith('COUNT(')) {
+                return 'COUNT' + formula.substring(6, formula.length - 1);
+            }
+            
+            // Simple arithmetic
+            try {
+                // Replace cell references with values from data
+                // This is a simplified version - in reality you'd need proper parsing
+                const result = eval(formula.replace(/[A-Z]\d+/g, '0'));
+                return result.toString();
+            } catch (e) {
+                return '#ERROR!';
+            }
+        }
+
+        // Fungsi untuk menerapkan formula
+        function applyFormula(formula) {
+            const selectedCell = document.querySelector('.excel-cell-selected');
+            if (!selectedCell) {
+                alert('Pilih sel terlebih dahulu!');
+                return;
+            }
+            
+            if (!formula.startsWith('=')) {
+                formula = '=' + formula;
+            }
+            
+            selectedCell.textContent = formula;
+            selectedCell.dataset.formula = formula;
+            
+            // Try to evaluate
+            try {
+                // For demo, we'll just show a placeholder
+                selectedCell.textContent = '⚡' + formula.substring(1);
+            } catch (e) {
+                selectedCell.textContent = '#ERROR!';
+            }
+            
+            document.getElementById('formulaBar').value = '';
+        }
+
+        // Fungsi untuk memperbarui dropdown sheet Excel
+        function updateExcelSheetSelect(excelSheets) {
+            const select = document.getElementById('excelSheetSelect');
+            if (!select) return;
+            
+            const currentValue = select.value;
+            select.innerHTML = `
+                <option value="">Pilih sheet atau buat baru</option>
+                ${excelSheets.map(sheet => `<option value="${sheet.id}">${sheet.name}</option>`).join('')}
+            `;
+            
+            select.value = currentValue;
+        }
+
+        // Fungsi untuk merender AI Search
+        function renderAISearch() {
+            const container = document.getElementById('aiSearchContent');
+            
+            container.innerHTML = `
+                <div style="
+                    background: rgba(15, 23, 42, 0.5);
+                    border-radius: 15px;
+                    padding: 30px;
+                    border: 1px solid var(--border-glass);
+                    margin-bottom: 20px;
+                ">
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                        <input type="text" id="aiSearchInput" placeholder="Tanyakan apa saja tentang file, dokumen, atau tautan Anda..." style="
+                            flex: 1;
+                            padding: 15px;
+                            background: rgba(15, 23, 42, 0.7);
+                            border: 1px solid var(--border-glass);
+                            border-radius: 10px;
+                            color: var(--text-primary);
+                            font-size: 16px;
+                        ">
+                        <button id="aiSearchButton" style="
+                            padding: 15px 30px;
+                            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+                            border: none;
+                            border-radius: 10px;
+                            color: white;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: transform 0.3s;
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                        ">
+                            <i class="fas fa-robot"></i> Tanya AI
+                        </button>
+                    </div>
+                    
+                    <div style="
+                        background: rgba(15, 23, 42, 0.3);
+                        border-radius: 10px;
+                        padding: 20px;
+                        margin-bottom: 20px;
+                    ">
+                        <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">Contoh pertanyaan:</div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <div class="ai-example" data-question="Apa saja file PDF saya?">File PDF saya</div>
+                            <div class="ai-example" data-question="Dokumen apa yang terbaru?">Dokumen terbaru</div>
+                            <div class="ai-example" data-question="Tautan ke GitHub">Tautan GitHub</div>
+                            <div class="ai-example" data-question="Berapa total ukuran file saya?">Total ukuran file</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="aiResults" style="
+                    background: rgba(15, 23, 42, 0.5);
+                    border-radius: 15px;
+                    padding: 30px;
+                    border: 1px solid var(--border-glass);
+                    min-height: 300px;
+                ">
+                    <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                        <i class="fas fa-robot" style="font-size: 48px; margin-bottom: 15px; color: var(--neon-cyan);"></i>
+                        <p>AI siap membantu Anda. Ajukan pertanyaan di atas!</p>
+                    </div>
+                </div>
+            `;
+            
+            // Event listeners for AI Search
+            document.getElementById('aiSearchButton').addEventListener('click', performAISearch);
+            
+            document.getElementById('aiSearchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performAISearch();
+                }
+            });
+            
+            // Example questions
+            document.querySelectorAll('.ai-example').forEach(example => {
+                example.addEventListener('click', function() {
+                    document.getElementById('aiSearchInput').value = this.dataset.question;
+                    performAISearch();
+                });
+            });
+        }
+
+        // Fungsi untuk melakukan pencarian AI
+        function performAISearch() {
+            const query = document.getElementById('aiSearchInput').value.trim();
+            if (!query) {
+                alert('Masukkan pertanyaan terlebih dahulu!');
+                return;
+            }
+            
+            const aiResults = document.getElementById('aiResults');
+            
+            // Show loading
+            aiResults.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div style="
+                        width: 50px;
+                        height: 50px;
+                        border: 3px solid var(--border-glass);
+                        border-top-color: var(--neon-cyan);
+                        border-radius: 50%;
+                        margin: 0 auto 20px;
+                        animation: spin 1s linear infinite;
+                    "></div>
+                    <p style="color: var(--text-secondary);">AI sedang memproses pertanyaan Anda...</p>
+                </div>
+            `;
+            
+            // Add CSS for spinner animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes spin {
+                    to { transform: rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                generateAIResponse(query);
+            }, 1500);
+        }
+
+        // Fungsi untuk menghasilkan respons AI
+        function generateAIResponse(query) {
+            const data = getData();
+            const aiResults = document.getElementById('aiResults');
+            
+            let response = '';
+            
+            // Simple AI logic based on query
+            const queryLower = query.toLowerCase();
+            
+            if (queryLower.includes('pdf') || queryLower.includes('file pdf')) {
+                const pdfFiles = data.files.filter(f => f.type === 'pdf');
+                response = `
+                    <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">📄 File PDF Anda</h3>
+                    <p style="margin-bottom: 20px;">Ditemukan ${pdfFiles.length} file PDF:</p>
+                    <div style="
+                        background: rgba(15, 23, 42, 0.3);
+                        border-radius: 10px;
+                        padding: 15px;
+                        margin-bottom: 20px;
+                    ">
+                        ${pdfFiles.map(file => `
+                            <div style="
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+                                padding: 10px;
+                                border-bottom: 1px solid var(--border-glass);
+                            ">
+                                <div>
+                                    <i class="fas fa-file-pdf" style="color: #ff6b6b;"></i>
+                                    <span style="margin-left: 10px;">${file.name}</span>
+                                </div>
+                                <div style="color: var(--text-secondary); font-size: 14px;">
+                                    ${file.size} • ${file.date}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            else if (queryLower.includes('dokumen') && queryLower.includes('baru') || queryLower.includes('terbaru')) {
+                const sortedDocs = [...data.documents].sort((a, b) => 
+                    new Date(b.date) - new Date(a.date)
+                ).slice(0, 3);
+                
+                response = `
+                    <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">📝 Dokumen Terbaru</h3>
+                    <p style="margin-bottom: 20px;">Berikut 3 dokumen terbaru Anda:</p>
+                    <div style="
+                        background: rgba(15, 23, 42, 0.3);
+                        border-radius: 10px;
+                        padding: 15px;
+                    ">
+                        ${sortedDocs.map(doc => `
+                            <div style="
+                                padding: 15px;
+                                border-bottom: 1px solid var(--border-glass);
+                                cursor: pointer;
+                            " onclick="editDocument(${doc.id})">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                                    <i class="fas fa-file-word" style="color: var(--neon-cyan);"></i>
+                                    <div style="font-weight: 600;">${doc.name}</div>
+                                </div>
+                                <div style="color: var(--text-secondary); font-size: 14px;">
+                                    ${doc.date} • ${doc.size}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            else if (queryLower.includes('github') || queryLower.includes('tautan')) {
+                const githubLinks = data.links.filter(l => 
+                    l.name.toLowerCase().includes('github') || 
+                    l.url.includes('github')
+                );
+                
+                response = `
+                    <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">🔗 Tautan GitHub</h3>
+                    <p style="margin-bottom: 20px;">${githubLinks.length > 0 ? 'Ditemukan tautan GitHub:' : 'Tidak ada tautan GitHub yang ditemukan.'}</p>
+                    ${githubLinks.length > 0 ? `
+                        <div style="
+                            background: rgba(15, 23, 42, 0.3);
+                            border-radius: 10px;
+                            padding: 15px;
+                        ">
+                            ${githubLinks.map(link => `
+                                <div style="
+                                    display: flex;
+                                    justify-content: space-between;
+                                    align-items: center;
+                                    padding: 10px;
+                                    border-bottom: 1px solid var(--border-glass);
+                                ">
+                                    <div>
+                                        <i class="fab fa-github" style="color: var(--neon-magenta);"></i>
+                                        <span style="margin-left: 10px;">${link.name}</span>
+                                    </div>
+                                    <button onclick="window.open('${link.url}', '_blank')" style="
+                                        background: rgba(0, 243, 255, 0.2);
+                                        border: 1px solid var(--neon-cyan);
+                                        color: var(--neon-cyan);
+                                        padding: 5px 10px;
+                                        border-radius: 5px;
+                                        cursor: pointer;
+                                        font-size: 12px;
+                                    ">
+                                        Buka
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                `;
+            }
+            else if (queryLower.includes('total') && queryLower.includes('ukuran')) {
+                // Calculate total size (simplified)
+                let totalSize = 0;
+                data.files.forEach(file => {
+                    const sizeNum = parseFloat(file.size);
+                    const unit = file.size.split(' ')[1];
+                    
+                    if (unit === 'MB') {
+                        totalSize += sizeNum;
+                    } else if (unit === 'KB') {
+                        totalSize += sizeNum / 1024;
+                    } else if (unit === 'GB') {
+                        totalSize += sizeNum * 1024;
+                    }
+                });
+                
+                response = `
+                    <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">💾 Total Ukuran File</h3>
+                    <div style="
+                        background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(255, 0, 255, 0.1));
+                        border-radius: 15px;
+                        padding: 30px;
+                        text-align: center;
+                        margin-bottom: 20px;
+                    ">
+                        <div style="font-size: 48px; font-weight: 700; color: var(--neon-cyan); margin-bottom: 10px;">
+                            ${totalSize.toFixed(2)} MB
+                        </div>
+                        <div style="color: var(--text-secondary);">
+                            Total penyimpanan yang digunakan oleh ${data.files.length} file
+                        </div>
+                    </div>
+                    <p>💡 <strong>Saran AI:</strong> Pertimbangkan untuk menghapus file yang tidak diperlukan atau backup file besar ke cloud storage.</p>
+                `;
+            }
+            else {
+                // General response for other queries
+                const fileCount = data.files.length;
+                const docCount = data.documents.length;
+                const linkCount = data.links.length;
+                
+                response = `
+                    <h3 style="color: var(--neon-cyan); margin-bottom: 15px;">🤖 Hasil Pencarian AI</h3>
+                    <p style="margin-bottom: 20px;">Berdasarkan pertanyaan "<strong>${query}</strong>", berikut ringkasan data Anda:</p>
+                    
+                    <div style="
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                        gap: 15px;
+                        margin-bottom: 30px;
+                    ">
+                        <div style="
+                            background: rgba(0, 243, 255, 0.1);
+                            border-radius: 10px;
+                            padding: 20px;
+                            text-align: center;
+                            border: 1px solid rgba(0, 243, 255, 0.2);
+                        ">
+                            <div style="font-size: 32px; color: var(--neon-cyan); margin-bottom: 10px;">
+                                ${fileCount}
+                            </div>
+                            <div style="color: var(--text-secondary);">File</div>
+                        </div>
+                        
+                        <div style="
+                            background: rgba(255, 0, 255, 0.1);
+                            border-radius: 10px;
+                            padding: 20px;
+                            text-align: center;
+                            border: 1px solid rgba(255, 0, 255, 0.2);
+                        ">
+                            <div style="font-size: 32px; color: var(--neon-magenta); margin-bottom: 10px;">
+                                ${docCount}
+                            </div>
+                            <div style="color: var(--text-secondary);">Dokumen</div>
+                        </div>
+                        
+                        <div style="
+                            background: rgba(255, 215, 0, 0.1);
+                            border-radius: 10px;
+                            padding: 20px;
+                            text-align: center;
+                            border: 1px solid rgba(255, 215, 0, 0.2);
+                        ">
+                            <div style="font-size: 32px; color: var(--neon-gold); margin-bottom: 10px;">
+                                ${linkCount}
+                            </div>
+                            <div style="color: var(--text-secondary);">Tautan</div>
+                        </div>
+                    </div>
+                    
+                    <div style="
+                        background: rgba(15, 23, 42, 0.3);
+                        border-radius: 10px;
+                        padding: 20px;
+                    ">
+                        <p style="color: var(--text-secondary); margin-bottom: 10px;">💡 <strong>Saran AI:</strong></p>
+                        <ul style="color: var(--text-secondary); padding-left: 20px;">
+                            <li>Gunakan pencarian yang lebih spesifik untuk hasil yang lebih akurat</li>
+                            <li>Coba tanyakan tentang "file PDF", "dokumen terbaru", atau "tautan GitHub"</li>
+                            <li>AI dapat membantu Anda mengorganisir dan menemukan konten dengan cepat</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            aiResults.innerHTML = response;
+        }
+
+        // Fungsi untuk mendapatkan ikon berdasarkan tipe file
+        function getFileIcon(filename) {
+            const ext = filename.split('.').pop().toLowerCase();
+            
+            const icons = {
+                'pdf': 'fas fa-file-pdf',
+                'jpg': 'fas fa-file-image',
+                'jpeg': 'fas fa-file-image',
+                'png': 'fas fa-file-image',
+                'gif': 'fas fa-file-image',
+                'doc': 'fas fa-file-word',
+                'docx': 'fas fa-file-word',
+                'txt': 'fas fa-file-alt',
+                'ppt': 'fas fa-file-powerpoint',
+                'pptx': 'fas fa-file-powerpoint',
+                'xls': 'fas fa-file-excel',
+                'xlsx': 'fas fa-file-excel',
+                'zip': 'fas fa-file-archive',
+                'rar': 'fas fa-file-archive',
+                'mp3': 'fas fa-file-audio',
+                'mp4': 'fas fa-file-video',
+                'html': 'fas fa-file-code'
+            };
+            
+            return icons[ext] || 'fas fa-file';
+        }
+
+        // Fungsi untuk memformat ukuran file
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? 'rgba(16, 185, 129, 0.9)' : 
+                              type === 'error' ? 'rgba(239, 68, 68, 0.9)' : 
+                              'rgba(30, 41, 59, 0.9)'};
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                    z-index: 1000;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    border: 1px solid var(--border-glass);
+                    backdrop-filter: blur(10px);
+                    transform: translateX(150%);
+                    transition: transform 0.3s;
+                ">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 
+                                     type === 'error' ? 'exclamation-circle' : 
+                                     'info-circle'}"></i>
+                    <div>${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Trigger animation
+            setTimeout(() => {
+                notification.querySelector('div').style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.querySelector('div').style.transform = 'translateX(150%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Fungsi untuk menampilkan animasi selamat datang
+        function showWelcomeAnimation() {
+            const welcomeMessage = "selamat datang boskuw - tetap komitmen dan baik hati";
+            let index = 0;
+            
+            function typeCharacter() {
+                if (index < welcomeMessage.length) {
+                    welcomeText.textContent += welcomeMessage.charAt(index);
+                    index++;
+                    setTimeout(typeCharacter, 100);
+                }
+            }
+            
+            // Start typing animation
+            setTimeout(() => {
+                typeCharacter();
+            }, 500);
+        }
+
+        // Fungsi login
+        function login() {
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+            
+            // Validasi login
+            if (username === 'fathurganteng' && password === 'fathur123') {
+                // Simulasi autentikasi berhasil
+                loginModal.style.display = 'none';
+                dashboardContent.style.display = 'block';
+                userAvatar.innerHTML = username.charAt(0).toUpperCase();
+                
+                // Simpan status login
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+                
+                // Load File Manager section by default
+                loadSectionContent('fileManager');
+                
+                // Show welcome animation
+                showWelcomeAnimation();
+                
+                // Show notification
+                showNotification('Login berhasil! Selamat datang di dashboard pribadi.', 'success');
+            } else {
+                alert('Username atau password salah! Coba: fathurganteng / fathur123');
+                usernameInput.value = '';
+                passwordInput.value = '';
+                usernameInput.focus();
+            }
+        }
+
+        // Fungsi logout
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                loginModal.style.display = 'flex';
+                dashboardContent.style.display = 'none';
+                usernameInput.value = '';
+                passwordInput.value = '';
+                welcomeText.textContent = '';
+                
+                showNotification('Anda telah logout.', 'info');
+            }
+        }
+
+        // Cek status login saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const username = localStorage.getItem('username');
+            
+            if (isLoggedIn === 'true' && username === 'fathurganteng') {
+                loginModal.style.display = 'none';
+                dashboardContent.style.display = 'block';
+                userAvatar.innerHTML = username.charAt(0).toUpperCase();
+                
+                // Load File Manager section by default
+                loadSectionContent('fileManager');
+                
+                // Show welcome animation
+                showWelcomeAnimation();
+            } else {
+                loginModal.style.display = 'flex';
+                dashboardContent.style.display = 'none';
+            }
+            
+            // Event Listeners
+            loginButton.addEventListener('click', login);
+            
+            // Enter key untuk login
+            passwordInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+            
+            // Logout saat avatar diklik
+            userAvatar.addEventListener('click', logout);
+            
+            // Navigation buttons
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sectionId = this.dataset.section;
+                    showSection(sectionId);
+                });
+            });
+        });
+
+        // Make functions available globally for event handlers
+        window.editDocument = editDocument;
+        window.exportDocument = exportDocument;
+        window.deleteDocument = deleteDocument;
+    </script>
+</body>
+</html>
